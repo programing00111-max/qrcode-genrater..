@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>QR Code Generator</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #111;
+  font-family: Arial;
+}
+
+.box {
+  background: #222;
+  padding: 25px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+}
+
+h2 {
+  color: white;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px;
+  width: 100%;
+  cursor: pointer;
+}
+
+#qrcode {
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>QR Generator</h2>
+  <input id="text" placeholder="Text / Link टाका">
+  <button onclick="makeQR()">Generate</button>
+  <div id="qrcode"></div>
+</div>
+
+<script>
+function makeQR() {
+  document.getElementById("qrcode").innerHTML = "";
+  let text = document.getElementById("text").value;
+  if (text === "") return alert("Text टाका");
+  new QRCode(document.getElementById("qrcode"), text);
+}
+</script>
+
+</body>
+</html>
